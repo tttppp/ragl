@@ -21178,5 +21178,173 @@
             "id": 9865,
             "name": "igorbushko"
         }
+    },
+    {
+        "date": "2026-11-27 14:22:14",
+        "map": "Moonopoly v3",
+        "p0": {
+            "id": 15899,
+            "name": "tux"
+        },
+        "p1": {
+            "id": 22706,
+            "name": ".gg."
+        }
+    },
+    {
+        "date": "2026-11-28 13:46:28",
+        "map": "Moonopoly v3",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 25847,
+            "name": "kakavan"
+        }
+    },
+    {
+        "date": "2026-11-28 16:24:38",
+        "map": "Endless Reincarnation v3",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 15899,
+            "name": "tux"
+        }
+    },
+    {
+        "date": "2026-11-29 09:45:39",
+        "map": "Endless Reincarnation v3",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 16066,
+            "name": "milkman"
+        }
+    },
+    {
+        "date": "2026-11-29 09:53:37",
+        "map": "Eastreach v3",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 16066,
+            "name": "milkman"
+        }
+    },
+    {
+        "date": "2026-11-29 10:04:53",
+        "map": "Purple Forest v3",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 16066,
+            "name": "milkman"
+        }
+    },
+    {
+        "date": "2026-11-29 10:19:04",
+        "map": "Two Towns v3",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 16066,
+            "name": "milkman"
+        }
+    },
+    {
+        "date": "2026-11-29 18:43:06",
+        "map": "Moonopoly v3",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 25847,
+            "name": "kakavan"
+        }
+    },
+    {
+        "date": "2026-11-29 18:52:50",
+        "map": "Moonopoly v3",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 25847,
+            "name": "kakavan"
+        }
+    },
+    {
+        "date": "2026-11-29 22:10:32",
+        "map": "Endless Reincarnation v3",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 8894,
+            "name": "PieChild"
+        }
+    },
+    {
+        "date": "2026-11-29 22:16:25",
+        "map": "Moonopoly v3",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 8894,
+            "name": "PieChild"
+        }
+    },
+    {
+        "date": "2026-11-30 20:05:21",
+        "map": "Broken Circle v3",
+        "p0": {
+            "id": 16474,
+            "name": "Implies"
+        },
+        "p1": {
+            "id": 21011,
+            "name": "meowcat"
+        }
+    },
+    {
+        "date": "2026-11-30 20:53:25",
+        "map": "Endless Reincarnation v3",
+        "p0": {
+            "id": 16474,
+            "name": "Implies"
+        },
+        "p1": {
+            "id": 21011,
+            "name": "meowcat"
+        }
+    },
+    {
+        "date": "2026-12-01 11:32:57",
+        "map": "Endless Reincarnation v3",
+        "p0": {
+            "id": 15017,
+            "name": "Kalion"
+        },
+        "p1": {
+            "id": 22706,
+            "name": ".gg."
+        }
     }
 ]
