@@ -24,31 +24,34 @@
         {
           "id": 6430,
           "played": 22,
-          "won": 12,
-          "headToHead": "1-1"
+          "won": 13
         },
         {
           "id": 15899,
           "played": 18,
-          "won": 12,
-          "headToHead": "1-1"
+          "won": 12
         },
         {
           "id": 6748,
           "played": 18,
-          "won": 11,
-          "headToHead": "1-1"
+          "won": 11
         },
         {
           "id": 6793,
           "played": 20,
-          "won": 11,
+          "won": 10,
           "headToHead": "1-1"
         },
         {
           "id": 24123,
+          "played": 16,
+          "won": 10,
+          "headToHead": "1-1"
+        },
+        {
+          "id": 7304,
           "played": 14,
-          "won": 10
+          "won": 9
         },
         {
           "id": 6766,
@@ -68,18 +71,13 @@
           "won": 6
         },
         {
-          "id": 7304,
-          "played": 10,
-          "won": 5
-        },
-        {
           "id": 5292,
           "played": 20,
           "won": 4
         },
         {
           "id": 11913,
-          "played": 16,
+          "played": 18,
           "won": 1
         },
         {
@@ -100,20 +98,20 @@
       "": [
         {
           "id": 3952,
-          "played": 17,
-          "won": 13
-        },
-        {
-          "id": 15428,
-          "played": 14,
-          "won": 12,
+          "played": 18,
+          "won": 14,
           "headToHead": "1-1"
         },
         {
           "id": 22545,
-          "played": 16,
-          "won": 12,
+          "played": 18,
+          "won": 14,
           "headToHead": "1-1"
+        },
+        {
+          "id": 15428,
+          "played": 16,
+          "won": 13
         },
         {
           "id": 7714,
@@ -127,18 +125,20 @@
         },
         {
           "id": 12654,
-          "played": 14,
-          "won": 8
+          "played": 16,
+          "won": 8,
+          "headToHead": "0-0"
         },
         {
           "id": 14724,
-          "played": 14,
-          "won": 7,
+          "played": 16,
+          "won": 8,
+          "headToHead": "0-0",
           "strikes": 1
         },
         {
           "id": 7387,
-          "played": 19,
+          "played": 20,
           "won": 6
         },
         {
