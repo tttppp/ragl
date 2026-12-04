@@ -23,6 +23,109 @@
                 return player['seasonForfeit'] <= date;
             }
 
+            function scoresBetweenPlayers(matches, divisionGroupName, date, isForfeit, playerIds) {
+                var played = {};
+                var won = {};
+                playerIds.forEach(playerId => {
+                    played[playerId] = 0;
+                    won[playerId] = 0;
+                });
+                matches.forEach(match => {
+                    if (match['g'] != divisionGroupName || (date && match['d'] >= date)) {
+                        return;
+                    }
+                    if (!playerIds.includes(match['p0']) || !playerIds.includes(match['p1'])) {
+                        return;
+                    }
+                    if (isForfeit[match['p0']] || isForfeit[match['p1']]) {
+                        return;
+                    }
+                    var total = match['s0'] + match['s1'];
+                    ['0', '1'].forEach(index => {
+                        var playerId = match['p' + index];
+                        played[playerId] += total;
+                        won[playerId] += match['s' + index];
+                    });
+                });
+                return {'played': played, 'won': won};
+            }
+
+            function makeHeadToHead(matches, divisionGroupName, date, isForfeit) {
+                var headToHeads = {};
+                var unsorted = {'': []};
+                for (const [playerId, flag] of Object.entries(isForfeit)) {
+                    if (flag) {
+                        continue;
+                    }
+                    unsorted[''].push(Number(playerId));
+                    headToHeads[playerId] = '';
+                }
+                var sortVectors = {};
+                while (Object.entries(unsorted).length) {
+                    var keyValue = Object.entries(unsorted).pop();
+                    var vector = keyValue[0];
+                    var playerIds = keyValue[1];
+                    delete unsorted[vector];
+
+                    if (playerIds.length == 1) {
+                        sortVectors[playerIds.pop()] = vector;
+                        continue;
+                    }
+
+                    var data = scoresBetweenPlayers(matches, divisionGroupName, date, isForfeit, playerIds);
+                    var played = data['played'];
+                    var won = data['won'];
+
+                    var newVectors = {};
+                    playerIds.forEach(playerId => {
+                        var newVector = vector + ',' + won[playerId];
+                        headToHeads[playerId] = headToHeads[playerId] + ', ' + won[playerId] + '-' + (played[playerId] - won[playerId]);
+                        if (!newVectors[newVector]) {
+                            newVectors[newVector] = [];
+                        }
+                        newVectors[newVector].push(playerId);
+                    });
+                    var newVectorArray = Object.entries(newVectors);
+                    if (newVectorArray.length == 1) {
+                        playerIds.forEach(playerId => {
+                            sortVectors[playerId] = vector;
+                        });
+                        continue;
+                    }
+                    newVectorArray.forEach(newVectorEntry => {
+                        var newVector = newVectorEntry[0];
+                        var playerIds = newVectorEntry[1];
+                        unsorted[newVector] = playerIds;
+                    });
+                }
+                Object.entries(headToHeads).forEach(entry => {
+                    headToHeads[entry[0]] = entry[1].split(', ').slice(2).join(', ');
+                });
+                return headToHeads;
+            }
+
+            function makeGroupData(matches, divisionGroupName, date, isForfeit, playerIds) {
+                var data = scoresBetweenPlayers(matches, divisionGroupName, date, isForfeit, playerIds);
+                var played = data['played'];
+                var won = data['won'];
+
+                var headToHead = makeHeadToHead(matches, divisionGroupName, date, isForfeit);
+
+                var groupData = [];
+                playerIds.forEach(playerId => {
+                    groupData.push({
+                        "id": playerId,
+                        "played": played[playerId],
+                        "won": won[playerId],
+                        "headToHead": headToHead[playerId],
+                        //"strikes": player.strikes ? 0 : 0,
+                        //"tieBreak": isTieBreak ? '' : '',
+                        "seasonForfeit": isForfeit[playerId]
+                    });
+                });
+                return groupData;
+            }
+
             $(document).ready(function() {
                 $.getJSON('data/ragl.json', function(ragl) {
                     const urlSearchParams = new URLSearchParams(window.location.search);
@@ -38,6 +141,7 @@
                     const divisionGroupName = urlSearchParams.get('g').replace(' Tie Break', '');
                     const isTieBreak = urlSearchParams.get('t') == 'true';
                     const groupUrl = 'matches.html?season=' + season + '#' + divisionGroupName.replace(' ', '');
+                    $('#matches_link').attr('href', groupUrl);
                     const groupLink = $('<a>').attr('href', groupUrl).text('Season ' + season + ' ' + divisionGroupName);
                     $('#group').html(groupLink);
 
@@ -59,9 +163,8 @@
 
                         $.getJSON('data/matches/s' + (season < 10 ? '0' : '') + season+'.json', function(matches) {
                             $.getJSON('data/standings/s' + (season < 10 ? '0' : '') + season+'.json', function(standingData) {
-                                var played = {};
-                                var won = {};
                                 var isForfeit = {};
+                                var headToHeadScores = {};
                                 const splitIndex = divisionGroupName.indexOf(' ');
                                 var divisionName;
                                 if (splitIndex == -1) {
@@ -71,41 +174,13 @@
                                     divisionName = divisionGroupName.substr(0, splitIndex);
                                     groupName = divisionGroupName.substr(splitIndex + 1);
                                 }
+                                var playerIds = [];
                                 standingData.groups[divisionName][groupName].forEach(player => {
-                                    played[player.id] = 0;
-                                    won[player.id] = 0;
                                     isForfeit[player.id] = isForfeitYet(player, date);
-                                });
-                                matches.forEach(match => {
-                                    if (match['g'] != divisionGroupName || (date && match['d'] >= date)) {
-                                        return;
-                                    }
-                                    if (isForfeit[match['p0']] || isForfeit[match['p1']]) {
-                                        return;
-                                    }
-                                    var total = match['s0'] + match['s1'];
-                                    ['0', '1'].forEach(index => {
-                                        player_id = match['p' + index];
-                                        played[player_id] += total;
-                                        won[player_id] += match['s' + index];
-                                    });
+                                    playerIds.push(player.id);
                                 });
 
-                                // TODO Calculate h2h scores
-                                var headToHead = {};
-
-                                var groupData = [];
-                                standingData.groups[divisionName][groupName].forEach(player => {
-                                    groupData.push({
-                                        "id": player.id,
-                                        "played": played[player.id],
-                                        "won": won[player.id],
-                                        "headToHead": headToHead[player.id],
-                                        //"strikes": player.strikes ? 0 : 0,
-                                        //"tieBreak": isTieBreak ? '' : '',
-                                        "seasonForfeit": isForfeit[player.id]
-                                    });
-                                });
+                                var groupData = makeGroupData(matches, divisionGroupName, date, isForfeit, playerIds);
 
                                 debug('groupData', groupData);
 
@@ -117,16 +192,17 @@
                                         .html(makeHeaders(columns)))
                                     .append(makeRows(standingData.order, groupData, players)));
 
-                                var afterGroupData = structuredClone(groupData);
-                                afterGroupData.forEach(playerInfo => {
-                                    if (playerInfo['id'] == player0) {
-                                        playerInfo['played'] += score0 + score1;
-                                        playerInfo['won'] += score0;
-                                    } else if (playerInfo['id'] == player1) {
-                                        playerInfo['played'] += score0 + score1;
-                                        playerInfo['won'] += score1;
-                                    }
+                                // Add match with suitable timestamp (e.g. 0)
+                                matches.push({
+                                    "p0": player0,
+                                    "p1": player1,
+                                    "s0": score0,
+                                    "s1": score1,
+                                    "d": "0001-01-01 00:00:00",
+                                    "g": divisionGroupName
                                 });
+                                var afterGroupData = makeGroupData(matches, divisionGroupName, date, isForfeit, playerIds);
+
                                 debug('afterGroupData', afterGroupData);
                                 $('#groups_after').append($('<table>').attr('id', 'results')
                                     .append($('<thead>')
@@ -167,7 +243,7 @@
                 <span><a href="records.html">Ladder Records</a></span>
                 <span><a href="https://github.com/tttppp/ragl/blob/master/rules.md">RAGL Rules</a></span>
             </div>
-            <h1>RAGL Replays</h1>
+            <h1><a id="matches_link">RAGL Replays</a></h1>
             <h2>RAGL Replays for <span id="group"></span></h2>
             <h3><span id="p0"></span> vs <span id="p1"></span></h3>
             <div id="replays">
