@@ -8,7 +8,7 @@ function makeHeaders(columns) {
 }
 
 function hashEntry(columns, entry) {
-    var hashFields = [];
+    var hashFields = [!!entry['seasonForfeit']];
     for (column of columns) {
         if (column == 'headToHead' && entry[column]) {
             var winList = entry[column].split(',').map(function(score) {
