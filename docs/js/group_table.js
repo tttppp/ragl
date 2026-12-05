@@ -51,6 +51,12 @@ function compareEntriesFn(columnOrder) {
                     return ((valueA[i] > valueB[i]) == direction);
                 }
             } else {
+                if (typeof(valueA) == 'object') {
+                    valueA = valueA.length;
+                }
+                if (typeof(valueB) == 'object') {
+                    valueB = valueB.length;
+                }
                 valueA = Number(valueA);
                 valueB = Number(valueB);
                 if (valueA == valueB) {
@@ -120,6 +126,13 @@ function makeRows(columnOrder, entries, players) {
             var cell = $('<td>');
             if (column == 'name') {
                 cell.append(makePlayerLink(entry['id'], players));
+            } else if (column == 'strikes') {
+                if (typeof(text) == 'object') {
+                    text = text.length;
+                }
+                if (text != 0) {
+                    cell.append(text);
+                }
             } else if (column != 'position' && !!entry['seasonForfeit'] && !entry['includeInGroupStage']) {
                 cell.text('');
             } else {

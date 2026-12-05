@@ -104,7 +104,7 @@
                 return headToHeads;
             }
 
-            function makeGroupData(matches, divisionGroupName, date, isForfeit, playerIds) {
+            function makeGroupData(matches, divisionGroupName, date, isForfeit, strikes, playerIds) {
                 var data = scoresBetweenPlayers(matches, divisionGroupName, date, isForfeit, playerIds);
                 var played = data['played'];
                 var won = data['won'];
@@ -118,7 +118,7 @@
                         "played": played[playerId],
                         "won": won[playerId],
                         "headToHead": headToHead[playerId],
-                        //"strikes": player.strikes ? 0 : 0,
+                        "strikes": strikes[playerId],
                         //"tieBreak": isTieBreak ? '' : '',
                         "seasonForfeit": isForfeit[playerId]
                     });
@@ -175,12 +175,23 @@
                                     groupName = divisionGroupName.substr(splitIndex + 1);
                                 }
                                 var playerIds = [];
+                                var strikes = {};
                                 standingData.groups[divisionName][groupName].forEach(player => {
                                     isForfeit[player.id] = isForfeitYet(player, date);
                                     playerIds.push(player.id);
+                                    if (typeof(player.strikes) == 'object') {
+                                        strikes[player.id] = 0;
+                                        player.strikes.forEach(strikeDate => {
+                                            if (strikeDate < date) {
+                                                strikes[player.id]++;
+                                            }
+                                        });
+                                    } else {
+                                        strikes[player.id] = player.strikes;
+                                    }
                                 });
 
-                                var groupData = makeGroupData(matches, divisionGroupName, date, isForfeit, playerIds);
+                                var groupData = makeGroupData(matches, divisionGroupName, date, isForfeit, strikes, playerIds);
 
                                 debug('groupData', groupData);
 
@@ -201,7 +212,7 @@
                                     "d": "0001-01-01 00:00:00",
                                     "g": divisionGroupName
                                 });
-                                var afterGroupData = makeGroupData(matches, divisionGroupName, date, isForfeit, playerIds);
+                                var afterGroupData = makeGroupData(matches, divisionGroupName, date, isForfeit, strikes, playerIds);
 
                                 debug('afterGroupData', afterGroupData);
                                 $('#groups_after').append($('<table>').attr('id', 'results')
