@@ -3022,5 +3022,221 @@
             "id": 15899,
             "name": "tux"
         }
+    },
+    {
+        "date": "2026-12-05 17:45:58",
+        "map": "Purple Forest v3 [RAGL-18]",
+        "p0": {
+            "id": 18864,
+            "name": "fiwo"
+        },
+        "p1": {
+            "id": 16314,
+            "name": "Svedski"
+        }
+    },
+    {
+        "date": "2026-12-05 17:59:12",
+        "map": "Moonopoly v3 [RAGL-18]",
+        "p0": {
+            "id": 18864,
+            "name": "fiwo"
+        },
+        "p1": {
+            "id": 16314,
+            "name": "Svedski"
+        }
+    },
+    {
+        "date": "2026-12-05 20:09:23",
+        "map": "Two Towns v3 [RAGL-18]",
+        "p0": {
+            "id": 21011,
+            "name": "meowcat"
+        },
+        "p1": {
+            "id": 6881,
+            "name": "spetsnaz84"
+        }
+    },
+    {
+        "date": "2026-12-05 20:28:27",
+        "map": "Moonopoly v3 [RAGL-18]",
+        "p0": {
+            "id": 21011,
+            "name": "meowcat"
+        },
+        "p1": {
+            "id": 6881,
+            "name": "spetsnaz84"
+        }
+    },
+    {
+        "date": "2026-12-05 21:07:50",
+        "map": "Eastreach v3 [RAGL-18]",
+        "p0": {
+            "id": 6881,
+            "name": "spetsnaz84"
+        },
+        "p1": {
+            "id": 16474,
+            "name": "Implies"
+        }
+    },
+    {
+        "date": "2026-12-05 21:25:49",
+        "map": "Two Towns v3 [RAGL-18]",
+        "p0": {
+            "id": 6881,
+            "name": "spetsnaz84"
+        },
+        "p1": {
+            "id": 16474,
+            "name": "Implies"
+        }
+    },
+    {
+        "date": "2026-12-05 21:56:08",
+        "map": "Tears in Rain v3 [RAGL-18]",
+        "p0": {
+            "id": 6766,
+            "name": "ZxGanon"
+        },
+        "p1": {
+            "id": 11913,
+            "name": "Duke Bones"
+        }
+    },
+    {
+        "date": "2026-12-05 22:06:32",
+        "map": "Broken Circle v3 [RAGL-18]",
+        "p0": {
+            "id": 6766,
+            "name": "ZxGanon"
+        },
+        "p1": {
+            "id": 11913,
+            "name": "Duke Bones"
+        }
+    },
+    {
+        "date": "2026-12-06 19:08:58",
+        "map": "Expedition: Valley v3 [RAGL-18]",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 13710,
+            "name": "Ekanim"
+        }
+    },
+    {
+        "date": "2026-12-06 19:17:55",
+        "map": "Endless Reincarnation v3 [RAGL-18]",
+        "p0": {
+            "id": 22706,
+            "name": ".gg."
+        },
+        "p1": {
+            "id": 13710,
+            "name": "Ekanim"
+        }
+    },
+    {
+        "date": "2026-12-06 19:56:23",
+        "map": "Tears in Rain v3 [RAGL-18]",
+        "p0": {
+            "id": 6748,
+            "name": "Orb"
+        },
+        "p1": {
+            "id": 13710,
+            "name": "Ekanim"
+        }
+    },
+    {
+        "date": "2026-12-06 20:15:23",
+        "map": "Island Rock v3 [RAGL-18]",
+        "p0": {
+            "id": 6748,
+            "name": "Orb"
+        },
+        "p1": {
+            "id": 13710,
+            "name": "Ekanim"
+        }
+    },
+    {
+        "date": "2026-12-07 13:42:09",
+        "map": "Endless Reincarnation v3 [RAGL-18]",
+        "p0": {
+            "id": 7304,
+            "name": "Upps"
+        },
+        "p1": {
+            "id": 15899,
+            "name": "tux"
+        }
+    },
+    {
+        "date": "2026-12-07 13:59:53",
+        "map": "Status Quo Ante v3 [RAGL-18]",
+        "p0": {
+            "id": 15899,
+            "name": "tux"
+        },
+        "p1": {
+            "id": 7304,
+            "name": "Upps"
+        }
+    },
+    {
+        "date": "2026-12-07 14:13:22",
+        "map": "Moonopoly v3 [RAGL-18]",
+        "p0": {
+            "id": 7304,
+            "name": "Upps"
+        },
+        "p1": {
+            "id": 22706,
+            "name": ".gg."
+        }
+    },
+    {
+        "date": "2026-12-07 14:32:01",
+        "map": "Purple Forest v3 [RAGL-18]",
+        "p0": {
+            "id": 7304,
+            "name": "Upps"
+        },
+        "p1": {
+            "id": 22706,
+            "name": ".gg."
+        }
+    },
+    {
+        "date": "2026-12-07 20:01:44",
+        "map": "Two Towns v3 [RAGL-18]",
+        "p0": {
+            "id": 7304,
+            "name": "Upps"
+        },
+        "p1": {
+            "id": 6793,
+            "name": "maceman"
+        }
+    },
+    {
+        "date": "2026-12-07 20:17:41",
+        "map": "Endless Reincarnation v3 [RAGL-18]",
+        "p0": {
+            "id": 7304,
+            "name": "Upps"
+        },
+        "p1": {
+            "id": 6793,
+            "name": "maceman"
+        }
     }
 ]
