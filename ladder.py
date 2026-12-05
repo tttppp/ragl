@@ -282,6 +282,8 @@ def player_data_to_sort_vector(player_data):
         return (0, -int(player_data['id']))
     head_to_head_wins = wins_from_scores_string(player_data['headToHead']) if 'headToHead' in player_data else (0,)
     strikes = player_data['strikes'] if 'strikes' in player_data else 0
+    if type(strikes) == list:
+        strikes = len(strikes)
     tie_break_wins = wins_from_scores_string(player_data['tieBreak']) if 'tieBreak' in player_data else (0,)
     return (1, player_data['won'], head_to_head_wins, -strikes, tie_break_wins, -int(player_data['id']))
 
@@ -303,7 +305,6 @@ for group_name, group in groups.items():
             if player_id in forfeit_player_ids:
                 player_data.pop('played', None)
                 player_data.pop('won', None)
-                player_data.pop('strikes', None)
                 continue
             non_cancelled_scores = [score for (opponent_id, score) in head_to_head_season_scores[player_id].items() if opponent_id not in forfeit_player_ids]
             won = sum(score[0] for score in non_cancelled_scores)
