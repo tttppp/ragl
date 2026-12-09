@@ -102,26 +102,24 @@
     "Minions": {
       "": [
         {
-          "id": 3952,
-          "played": 18,
-          "won": 14,
-          "headToHead": "1-1"
+          "id": 15428,
+          "played": 20,
+          "won": 16
         },
         {
           "id": 22545,
-          "played": 18,
-          "won": 14,
-          "headToHead": "1-1"
+          "played": 20,
+          "won": 15
         },
         {
-          "id": 15428,
-          "played": 16,
-          "won": 13
+          "id": 3952,
+          "played": 20,
+          "won": 14
         },
         {
           "id": 7714,
-          "played": 16,
-          "won": 11
+          "played": 18,
+          "won": 12
         },
         {
           "id": 16066,
@@ -129,41 +127,39 @@
           "won": 10
         },
         {
-          "id": 12654,
-          "played": 16,
-          "won": 8,
-          "headToHead": "0-0"
-        },
-        {
           "id": 14724,
-          "played": 16,
-          "won": 8,
-          "headToHead": "0-0",
+          "played": 18,
+          "won": 9,
           "strikes": [
             "2026-11-03 00:00:00"
           ]
         },
         {
+          "id": 12654,
+          "played": 16,
+          "won": 8
+        },
+        {
           "id": 7387,
           "played": 20,
-          "won": 6
+          "won": 6,
+          "headToHead": "1-1"
         },
         {
           "id": 17645,
-          "played": 14,
-          "won": 4,
-          "headToHead": "2-0"
+          "played": 18,
+          "won": 6,
+          "headToHead": "1-1"
         },
         {
           "id": 6751,
-          "played": 18,
-          "won": 4,
-          "headToHead": "0-2"
+          "played": 20,
+          "won": 5
         },
         {
           "id": 16788,
-          "played": 16,
-          "won": 0,
+          "played": 18,
+          "won": 1,
           "strikes": [
             "2026-11-03 00:00:00"
           ]
@@ -214,12 +210,12 @@
         },
         {
           "id": 22897,
-          "played": 6,
-          "won": 1
+          "played": 8,
+          "won": 3
         },
         {
           "id": 14328,
-          "played": 8,
+          "played": 10,
           "won": 0
         },
         {

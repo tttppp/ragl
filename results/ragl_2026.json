@@ -3286,5 +3286,101 @@
             "id": 6793,
             "name": "maceman"
         }
+    },
+    {
+        "date": "2026-12-09 13:49:34",
+        "map": "Eastreach v3 [RAGL-18]",
+        "p0": {
+            "id": 15428,
+            "name": "bete"
+        },
+        "p1": {
+            "id": 3952,
+            "name": "anjew"
+        }
+    },
+    {
+        "date": "2026-12-09 14:08:07",
+        "map": "Status Quo Ante v3 [RAGL-18]",
+        "p0": {
+            "id": 15428,
+            "name": "bete"
+        },
+        "p1": {
+            "id": 3952,
+            "name": "anjew"
+        }
+    },
+    {
+        "date": "2026-12-10 16:49:39",
+        "map": "Two Towns v3 [RAGL-18]",
+        "p0": {
+            "id": 6751,
+            "name": "Tailix Killa Mentor"
+        },
+        "p1": {
+            "id": 14724,
+            "name": "i am bad at this"
+        }
+    },
+    {
+        "date": "2026-12-10 17:01:07",
+        "map": "Purple Forest v3 [RAGL-18]",
+        "p0": {
+            "id": 14724,
+            "name": "i am bad at this"
+        },
+        "p1": {
+            "id": 6751,
+            "name": "Tailix Killa Mentor"
+        }
+    },
+    {
+        "date": "2026-12-10 18:17:39",
+        "map": "Status Quo Ante v3 [RAGL-18]",
+        "p0": {
+            "id": 7714,
+            "name": "ORA_CN-Hans"
+        },
+        "p1": {
+            "id": 15428,
+            "name": "bete"
+        }
+    },
+    {
+        "date": "2026-12-10 18:26:50",
+        "map": "Expedition: Valley v3 [RAGL-18]",
+        "p0": {
+            "id": 15428,
+            "name": "bete"
+        },
+        "p1": {
+            "id": 7714,
+            "name": "ORA_CN-Hans"
+        }
+    },
+    {
+        "date": "2026-12-10 22:12:28",
+        "map": "Road To The Champion v3 [RAGL-18]",
+        "p0": {
+            "id": 16788,
+            "name": "muleyyyy"
+        },
+        "p1": {
+            "id": 17645,
+            "name": "xaxl"
+        }
+    },
+    {
+        "date": "2026-12-10 22:29:24",
+        "map": "Expedition: Valley v3 [RAGL-18]",
+        "p0": {
+            "id": 17645,
+            "name": "xaxl"
+        },
+        "p1": {
+            "id": 16788,
+            "name": "muleyyyy"
+        }
     }
 ]
