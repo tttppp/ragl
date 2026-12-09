@@ -2928,6 +2928,30 @@
         }
     },
     {
+        "date": "2026-12-02 14:24:56",
+        "map": "Purple Forest v3 [RAGL-18]",
+        "p0": {
+            "id": 17645,
+            "name": "xaxl"
+        },
+        "p1": {
+            "id": 22545,
+            "name": "Stromberg_CN"
+        }
+    },
+    {
+        "date": "2026-12-02 14:37:55",
+        "map": "Expedition: Valley v3 [RAGL-18]",
+        "p0": {
+            "id": 22545,
+            "name": "Stromberg_CN"
+        },
+        "p1": {
+            "id": 17645,
+            "name": "xaxl"
+        }
+    },
+    {
         "date": "2026-12-02 17:46:04",
         "map": "Eastreach v3 [RAGL-18]",
         "p0": {
@@ -3165,6 +3189,30 @@
         "p1": {
             "id": 13710,
             "name": "Ekanim"
+        }
+    },
+    {
+        "date": "2026-12-07 00:49:52",
+        "map": "Two Towns v3 [RAGL-18]",
+        "p0": {
+            "id": 22897,
+            "name": "Wolffang"
+        },
+        "p1": {
+            "id": 14328,
+            "name": "1997cui"
+        }
+    },
+    {
+        "date": "2026-12-07 01:00:43",
+        "map": "Broken Circle v2 [RAGL-18]",
+        "p0": {
+            "id": 22897,
+            "name": "Wolffang"
+        },
+        "p1": {
+            "id": 14328,
+            "name": "1997cui"
         }
     },
     {
