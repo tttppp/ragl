@@ -2832,6 +2832,54 @@
         }
     },
     {
+        "date": "2026-11-29 19:25:04",
+        "map": "Sidestep v2 [RAGL-18]",
+        "p0": {
+            "id": 16314,
+            "name": "Svedski"
+        },
+        "p1": {
+            "id": 22897,
+            "name": "Wolffang"
+        }
+    },
+    {
+        "date": "2026-11-29 19:40:44",
+        "map": "Moonopoly v2 [RAGL-18]",
+        "p0": {
+            "id": 16314,
+            "name": "Svedski"
+        },
+        "p1": {
+            "id": 22897,
+            "name": "Wolffang"
+        }
+    },
+    {
+        "date": "2026-11-29 19:51:29",
+        "map": "Purple Forest v3 [RAGL-18]",
+        "p0": {
+            "id": 18864,
+            "name": "fiwo"
+        },
+        "p1": {
+            "id": 22897,
+            "name": "Wolffang"
+        }
+    },
+    {
+        "date": "2026-11-29 20:01:12",
+        "map": "Expedition: Valley v3 [RAGL-18]",
+        "p0": {
+            "id": 18864,
+            "name": "fiwo"
+        },
+        "p1": {
+            "id": 22897,
+            "name": "Wolffang"
+        }
+    },
+    {
         "date": "2026-11-29 23:05:46",
         "map": "Moonopoly v3 [RAGL-18]",
         "p0": {
