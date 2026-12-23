@@ -104,7 +104,7 @@
                 return headToHeads;
             }
 
-            function makeGroupData(matches, divisionGroupName, date, isForfeit, strikes, playerIds) {
+            function makeGroupData(matches, divisionGroupName, date, isForfeit, strikes, playerIds, tieBreakResults) {
                 var data = scoresBetweenPlayers(matches, divisionGroupName, date, isForfeit, playerIds);
                 var played = data['played'];
                 var won = data['won'];
@@ -119,7 +119,7 @@
                         "won": won[playerId],
                         "headToHead": headToHead[playerId],
                         "strikes": strikes[playerId],
-                        //"tieBreak": isTieBreak ? '' : '',
+                        "tieBreak": tieBreakResults && tieBreakResults[playerId] ? tieBreakResults[playerId] : '',
                         "seasonForfeit": isForfeit[playerId]
                     });
                 });
@@ -203,16 +203,22 @@
                                         .html(makeHeaders(columns)))
                                     .append(makeRows(standingData.order, groupData, players)));
 
-                                // Add match with suitable timestamp (e.g. 0)
-                                matches.push({
-                                    "p0": player0,
-                                    "p1": player1,
-                                    "s0": score0,
-                                    "s1": score1,
-                                    "d": "0001-01-01 00:00:00",
-                                    "g": divisionGroupName
-                                });
-                                var afterGroupData = makeGroupData(matches, divisionGroupName, date, isForfeit, strikes, playerIds);
+                                var tieBreakResults = {};
+                                if (!isTieBreak) {
+                                    // Add match with suitable timestamp (e.g. 0)
+                                    matches.push({
+                                        "p0": player0,
+                                        "p1": player1,
+                                        "s0": score0,
+                                        "s1": score1,
+                                        "d": "0001-01-01 00:00:00",
+                                        "g": divisionGroupName
+                                    });
+                                } else {
+                                    tieBreakResults[player0] = score0 + '-' + score1;
+                                    tieBreakResults[player1] = score1 + '-' + score0;
+                                }
+                                var afterGroupData = makeGroupData(matches, divisionGroupName, date, isForfeit, strikes, playerIds, tieBreakResults);
 
                                 debug('afterGroupData', afterGroupData);
                                 $('#groups_after').append($('<table>').attr('id', 'results')
